@@ -1,0 +1,10 @@
+{
+  "name": "grovekeeper-monorepo",
+  "private": true,
+  "scripts": {
+    "dev:app": "pnpm --filter app dev",
+    "dev:site": "pnpm --filter personal-site dev",
+    "build:app": "pnpm --filter app build",
+    "build:site": "pnpm --filter personal-site build"
+  }
+}
