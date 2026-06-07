@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest-bg:           #f5f0e8;   /* warm parchment — main background */
+  --forest-surface:      #ede7d9;   /* light bark — card backgrounds */
+  --forest-surface-2:    #e0d8c8;   /* deeper parchment — nested surfaces */
+  --forest-border:       #c8b99a;   /* dry wood — borders and dividers */
+  --forest-text:         #2c2416;   /* dark bark — primary text */
+  --forest-text-muted:   #6b5a3e;   /* weathered wood — secondary text */
+  --forest-green-deep:   #1a3d2b;   /* deep forest — primary actions */
+  --forest-green:        #2d6a4f;   /* mid canopy — hover states */
+  --forest-green-light:  #52b788;   /* spring leaf — accents */
+  --forest-brown:        #7c5c3a;   /* rich soil — secondary actions */
+  --forest-brown-light:  #a07850;   /* fallen leaves — tertiary */
+  --forest-accent:       #d4a853;   /* amber light — highlights, running state */
+  --forest-danger:       #8b3a3a;   /* deep red — destructive */
+}
+
+@layer base {
+  html {
+    color: var(--forest-text);
+    background-color: var(--forest-bg);
+  }
+
+  body {
+    font-family: var(--font-crimson), Georgia, serif;
+    background-color: var(--forest-bg);
+    color: var(--forest-text);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Subtle tactile grain overlay — base64 SVG fractal noise */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+  .font-body {
+    font-family: var(--font-crimson), Georgia, serif;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Gentle running-pulse indicator */
+@keyframes forest-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+.animate-forest-pulse {
+  animation: forest-pulse 1.6s ease-in-out infinite;
+}
+
+/* Completion flash for finished countdowns */
+@keyframes completion-flash {
+  0% { background-color: rgba(82, 183, 136, 0); }
+  30% { background-color: rgba(82, 183, 136, 0.35); }
+  100% { background-color: rgba(82, 183, 136, 0); }
+}
+.animate-completion-flash {
+  animation: completion-flash 1.2s ease-out;
+}
+
+/* Custom range / scrollbar polish */
+::selection {
+  background: var(--forest-green-light);
+  color: var(--forest-green-deep);
+}
