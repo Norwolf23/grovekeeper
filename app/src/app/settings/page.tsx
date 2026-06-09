@@ -53,8 +53,8 @@ export default function SettingsPage() {
             }`}
           >
             <span
-              className={`absolute top-1 h-5 w-5 rounded-full bg-forest-bg shadow-warm transition-transform ${
-                settings.intervalBeepEnabled ? 'translate-x-6' : 'translate-x-1'
+              className={`absolute top-1 left-1 h-5 w-5 rounded-full bg-forest-bg shadow-warm transition-transform ${
+                settings.intervalBeepEnabled ? '-translate-y-6' : 'translate-y-0'
               }`}
             />
           </button>

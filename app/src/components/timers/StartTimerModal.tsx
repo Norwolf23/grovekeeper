@@ -39,10 +39,14 @@ export function StartTimerModal({ open, onClose }: StartTimerModalProps) {
   const [minutes, setMinutes] = useState<number>(25)
   const [savePreset, setSavePreset] = useState<boolean>(false)
   const [presetName, setPresetName] = useState<string>('')
+  const [notifyEnabled, setNotifyEnabled] = useState<boolean>(false)
+  const [notifyMinutes, setNotifyMinutes] = useState<number>(25)
 
   const hasProjects = projects.length > 0
   const effectiveProjectId = projectId || projects[0]?.id || ''
   const targetMs = hours * 3_600_000 + minutes * 60_000
+  const notifyAtMs =
+    notifyEnabled && notifyMinutes > 0 ? notifyMinutes * 60_000 : undefined
 
   const reset = () => {
     setProjectId('')
@@ -51,6 +55,8 @@ export function StartTimerModal({ open, onClose }: StartTimerModalProps) {
     setMinutes(25)
     setSavePreset(false)
     setPresetName('')
+    setNotifyEnabled(false)
+    setNotifyMinutes(25)
   }
 
   const handleClose = () => {
@@ -67,9 +73,9 @@ export function StartTimerModal({ open, onClose }: StartTimerModalProps) {
     if (!canStart) return
 
     if (timerType === 'stopwatch') {
-      startStopwatch(effectiveProjectId)
+      startStopwatch(effectiveProjectId, undefined, notifyAtMs)
     } else {
-      startCountdown(effectiveProjectId, targetMs)
+      startCountdown(effectiveProjectId, targetMs, undefined, notifyAtMs)
     }
 
     if (savePreset && presetName.trim()) {
@@ -230,6 +236,36 @@ export function StartTimerModal({ open, onClose }: StartTimerModalProps) {
                   placeholder="Preset name"
                   className="w-full rounded-lg border border-forest-border bg-forest-surface px-3 py-2 font-body text-forest-text placeholder:text-forest-muted/70 focus:border-forest-green focus:outline-none"
                 />
+              )}
+            </div>
+
+            <div className="space-y-3">
+              <label className="flex items-center gap-2 text-sm text-forest-text">
+                <input
+                  type="checkbox"
+                  checked={notifyEnabled}
+                  onChange={(e) => setNotifyEnabled(e.target.checked)}
+                  className="h-4 w-4 rounded border-forest-border accent-forest-green-deep"
+                />
+                Let me know once at a mark
+              </label>
+              {notifyEnabled && (
+                <div className="flex items-center gap-2">
+                  <input
+                    id="notify-minutes"
+                    type="number"
+                    min={1}
+                    value={notifyMinutes}
+                    onChange={(e) => {
+                      const v = Number.parseInt(e.target.value, 10)
+                      setNotifyMinutes(Number.isNaN(v) ? 0 : Math.max(0, v))
+                    }}
+                    className="w-20 rounded-lg border border-forest-border bg-forest-surface px-3 py-2 font-body tabular text-forest-text focus:border-forest-green focus:outline-none"
+                  />
+                  <span className="text-sm text-forest-muted">
+                    minutes in — a single distinct chime.
+                  </span>
+                </div>
               )}
             </div>
           </>
