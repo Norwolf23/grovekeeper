@@ -13,8 +13,8 @@ interface StopResult {
 
 interface TimerState {
   activeTimers: ActiveTimer[]
-  startStopwatch: (projectId: string, presetId?: string) => string
-  startCountdown: (projectId: string, targetMs: number, presetId?: string) => string
+  startStopwatch: (projectId: string, presetId?: string, notifyAtMs?: number) => string
+  startCountdown: (projectId: string, targetMs: number, presetId?: string, notifyAtMs?: number) => string
   pauseTimer: (id: string) => void
   resumeTimer: (id: string) => void
   stopTimer: (id: string) => StopResult | null
@@ -41,7 +41,7 @@ export const useTimerStore = create<TimerState>()(
     (set, get) => ({
       activeTimers: [],
 
-      startStopwatch: (projectId, presetId) => {
+      startStopwatch: (projectId, presetId, notifyAtMs) => {
         const id = makeId()
         const timer: ActiveTimer = {
           id,
@@ -51,12 +51,13 @@ export const useTimerStore = create<TimerState>()(
           isPaused: false,
           accumulatedMs: 0,
           presetId,
+          notifyAtMs,
         }
         set((s) => ({ activeTimers: [...s.activeTimers, timer] }))
         return id
       },
 
-      startCountdown: (projectId, targetMs, presetId) => {
+      startCountdown: (projectId, targetMs, presetId, notifyAtMs) => {
         const id = makeId()
         const timer: ActiveTimer = {
           id,
@@ -67,6 +68,7 @@ export const useTimerStore = create<TimerState>()(
           isPaused: false,
           accumulatedMs: 0,
           presetId,
+          notifyAtMs,
         }
         set((s) => ({ activeTimers: [...s.activeTimers, timer] }))
         return id

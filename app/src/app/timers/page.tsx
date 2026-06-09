@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus, TreePine } from 'lucide-react'
+import { Plus, TreePine, PencilLine } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { StartTimerModal } from '@/components/timers/StartTimerModal'
+import { LogTimeModal } from '@/components/timers/LogTimeModal'
 import { StopwatchCard } from '@/components/timers/StopwatchCard'
 import { TimerCard } from '@/components/timers/TimerCard'
 import { useMounted } from '@/hooks/useMounted'
@@ -12,6 +13,7 @@ import { useTimerStore } from '@/store/timerStore'
 export default function TimersPage() {
   const mounted = useMounted()
   const [startOpen, setStartOpen] = useState(false)
+  const [logOpen, setLogOpen] = useState(false)
   const activeTimers = useTimerStore((s) => s.activeTimers)
 
   return (
@@ -21,9 +23,14 @@ export default function TimersPage() {
           <h1 className="font-display text-4xl text-forest-text">Timers</h1>
           <p className="font-body text-forest-muted">Everything currently growing.</p>
         </div>
-        <Button onClick={() => setStartOpen(true)}>
-          <Plus size={18} /> Start Timer
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="ghost" onClick={() => setLogOpen(true)}>
+            <PencilLine size={18} /> Log time
+          </Button>
+          <Button onClick={() => setStartOpen(true)}>
+            <Plus size={18} /> Start Timer
+          </Button>
+        </div>
       </header>
 
       {!mounted ? (
@@ -47,6 +54,7 @@ export default function TimersPage() {
       )}
 
       <StartTimerModal open={startOpen} onClose={() => setStartOpen(false)} />
+      <LogTimeModal open={logOpen} onClose={() => setLogOpen(false)} />
     </div>
   )
 }

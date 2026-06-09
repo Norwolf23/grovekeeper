@@ -35,3 +35,43 @@ export function playBell(): void {
     ctx.close().catch(() => {})
   }, 3000)
 }
+
+/**
+ * One-shot "let me know" alert — deliberately distinct from the interval bell.
+ * A short rising two-note triangle-wave nudge ("ti-da") instead of the bell's
+ * sustained sine major chord, so the heads-up is unmistakable.
+ */
+export function playNotification(): void {
+  if (typeof window === 'undefined') return
+
+  const AudioCtx =
+    window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+  if (!AudioCtx) return
+
+  const ctx = new AudioCtx()
+
+  const notes = [587.33, 880.0] // D5 → A5 — a clear ascending nudge
+
+  notes.forEach((freq, i) => {
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+
+    osc.type = 'triangle'
+    osc.frequency.value = freq
+
+    const startTime = ctx.currentTime + i * 0.16 // quick one-two
+    gain.gain.setValueAtTime(0, startTime)
+    gain.gain.linearRampToValueAtTime(0.18, startTime + 0.01)
+    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.45)
+
+    osc.start(startTime)
+    osc.stop(startTime + 0.45)
+  })
+
+  window.setTimeout(() => {
+    ctx.close().catch(() => {})
+  }, 1000)
+}
