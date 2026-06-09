@@ -31,6 +31,7 @@ export interface ActiveTimer {
   pausedAt?: string       // ISO string
   accumulatedMs: number   // ms accumulated before last pause
   presetId?: string
+  notifyAtMs?: number     // one-shot "let me know" mark — elapsed ms at which to chime once
 }
 
 export interface Preset {
